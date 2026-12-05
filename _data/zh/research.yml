@@ -44,6 +44,8 @@ projects:
     theme: multimodal
     title: "面向 RGB-T 跟踪的自适应监督测试时训练"
     field: "AST3 · 测试时训练"
+    status: "返修中"
+    status_note: "论文在 Expert Systems with Applications（ESWA）返修中，2026 年 11 月起。"
     summary: "项目研究当模态可靠性逐帧变化时，如何在测试阶段自适应跟踪器。AST3 评估 RGB、热红外与融合预测，用峰值熵选择监督锚点，并通过置信度引导的对齐减少不可靠自监督造成的误差累积。"
     key: "可靠性估计、监督选择与稳定的在线自适应。"
     links:

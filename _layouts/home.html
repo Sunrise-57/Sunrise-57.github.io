@@ -127,7 +127,10 @@ layout: modern
           {% for project in theme_projects %}
           <details class="project-item" id="{{ project.id }}" name="theme-{{ theme.id }}"{% if project.versions.size > 0 %} open{% endif %}>
             <summary class="project-item__summary">
-              <span class="project-item__title">{{ project.title }}</span>
+              <span class="project-item__heading">
+                <span class="project-item__title">{{ project.title }}</span>
+                {% if project.status %}<span class="project-item__status">{{ project.status }}</span>{% endif %}
+              </span>
               <svg class="project-item__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3.5 6l4.5 4.5L12.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -145,6 +148,9 @@ layout: modern
               </div>
               {% else %}
               <p class="project-item__field">{{ project.field }}</p>
+              {% if project.status_note %}
+              <p class="project-item__status-note">{{ project.status_note }}</p>
+              {% endif %}
               <p class="project-item__summary-text">{{ project.summary }}</p>
               <p class="project-item__key"><span>{{ ui.home.key_label }}</span>{{ project.key }}</p>
               {% endif %}

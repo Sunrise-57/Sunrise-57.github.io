@@ -46,6 +46,8 @@ projects:
     theme: multimodal
     title: "Test-Time Training with Adaptive Supervision for RGB-T Tracking"
     field: "AST3 · Test-time training"
+    status: "Under revision"
+    status_note: "Manuscript under revision at Expert Systems with Applications (ESWA), since November 2026."
     summary: "This project studies how to adapt a tracker at test time when modality reliability changes from frame to frame. AST3 evaluates RGB, thermal, and fused predictions, uses peak entropy to select a supervision anchor, and applies confidence-guided alignment to reduce error accumulation from unreliable self-supervision."
     key: "Reliability estimation, supervision selection, and stable online adaptation."
     links:

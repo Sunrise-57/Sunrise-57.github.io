@@ -102,8 +102,9 @@ layout: modern
           <ul class="cv-current">
             {% for project in d.research.projects %}
             <li>
-              <p class="cv-current__field">{{ project.field }}</p>
+              <p class="cv-current__field">{{ project.field }}{% if project.status %} · {{ project.status }}{% endif %}</p>
               <h3>{{ project.title }}</h3>
+              {% if project.status_note %}<p class="cv-current__status">{{ project.status_note }}</p>{% endif %}
               <p class="cv-current__key">{{ ui.cv.key_label }}{{ project.key }}</p>
             </li>
             {% endfor %}
