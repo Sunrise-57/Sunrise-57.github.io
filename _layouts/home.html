@@ -18,7 +18,7 @@ layout: modern
     <div class="home-hero__intro">
       <h1 class="home-hero__name" id="home-name">{{ author_name }}</h1>
       <p class="home-hero__role">{{ ui.home.lede }}</p>
-      <p class="home-hero__description">{{ ui.home.research_intro }}</p>
+      <p class="home-hero__description">{{ ui.home.about_statement }}</p>
       <div class="home-hero__actions">
         <a class="btn btn--primary" href="#projects">{{ ui.home.explore_research }} {{ arrow }}</a>
         <a class="btn" href="{{ cv_url }}">{{ ui.home.cv_button }}</a>
@@ -123,8 +123,6 @@ layout: modern
       <div class="section-head">
         <h2>{{ ui.home.interests_title }}</h2>
       </div>
-
-      <p class="home-interests__intro">{{ ui.home.about_statement }}</p>
 
       <ul class="interest-grid" role="list">
         {% for interest in d.interests %}

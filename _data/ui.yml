@@ -29,7 +29,6 @@ footer:
   back_to_top: "Back to top"
 
 home:
-  research_intro: "I study the computational limits of tabular foundation models and how multimodal systems can adapt when their inputs become unreliable."
   explore_research: "Explore research"
   email_copy_error: "Could not copy automatically. The email address is selected."
   eyebrow: "Mathematics · Computer science · AI · Economics"
@@ -37,7 +36,7 @@ home:
   cv_button: "Curriculum vitae"
   github: "GitHub"
   email: "Email"
-  about_statement: "I study the foundations of mathematics, computer science, and economics — <em>why</em> methods work, and under what conditions."
+  about_statement: "I’m interested in foundational questions in mathematics, computer science, AI, and economics. I want to understand why methods work and under what conditions."
   interests_title: "Research interests"
   projects_title: "Current research projects"
   key_label: "Key"

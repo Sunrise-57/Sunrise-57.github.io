@@ -580,13 +580,6 @@ html[lang="zh-CN"] .home-hero__description { font-size: clamp(1.15rem, 1.7vw, 1.
   text-underline-offset: 0.22em;
 }
 .section-head .link-arrow:hover { gap: 0.4rem; }
-.home-interests__intro {
-  max-width: 70ch;
-  margin: 0 0 1.3rem;
-  color: var(--ink-soft);
-  font-size: 1rem;
-}
-.home-interests__intro em { color: var(--accent-ink); }
 .home-history {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);

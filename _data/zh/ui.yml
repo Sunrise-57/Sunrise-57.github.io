@@ -29,7 +29,6 @@ footer:
   back_to_top: "回到顶部"
 
 home:
-  research_intro: "我研究表格基础模型的计算能力边界，以及多模态系统如何在输入可靠性变化时自适应。"
   explore_research: "查看研究"
   email_copy_error: "未能自动复制，已选中邮箱地址。"
   eyebrow: "数学 · 计算机科学 · 人工智能 · 经济学"
@@ -37,7 +36,7 @@ home:
   cv_button: "简历"
   github: "GitHub"
   email: "邮箱"
-  about_statement: "我研究数学、计算机科学与经济学的根本问题——方法<em>为何</em>有效，以及在什么条件下有效。"
+  about_statement: "我关注数学、计算机科学、人工智能与经济学中的基础问题，希望理解方法为何有效，以及它们在什么条件下成立。"
   interests_title: "研究兴趣"
   projects_title: "当前研究项目"
   key_label: "关键词"
