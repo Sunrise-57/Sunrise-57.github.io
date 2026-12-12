@@ -78,26 +78,26 @@ Every context row $(a_i,b_i)$ is a standard numeric feature–label sample. The 
 Context rows can be permuted freely; if one simultaneously permutes the columns of $A$, the coordinates of $q$ and the coordinates of $\theta$, the answer is unchanged. The task therefore does not depend on the absolute order of natural-language tokens.
 
 <figure class="note-figure">
-<svg aria-hidden="true" focusable="false" viewBox="0 0 640 250" role="img">
-  <text class="f-label" x="330" y="24" text-anchor="middle">FEATURES</text>
-  <text class="f-label" x="497" y="24" text-anchor="middle">LABEL</text>
-  <rect class="f-line" x="210" y="40" width="240" height="36" rx="4"/>
-  <rect class="f-line" x="462" y="40" width="70" height="36" rx="4"/>
-  <text class="f-text" x="330" y="63" text-anchor="middle">a₁</text>
-  <text class="f-text" x="497" y="63" text-anchor="middle">b₁</text>
-  <rect class="f-line" x="210" y="82" width="240" height="36" rx="4"/>
-  <rect class="f-line" x="462" y="82" width="70" height="36" rx="4"/>
-  <text class="f-text" x="330" y="105" text-anchor="middle">a₂</text>
-  <text class="f-text" x="497" y="105" text-anchor="middle">b₂</text>
-  <rect class="f-line" x="210" y="124" width="240" height="36" rx="4"/>
-  <rect class="f-line" x="462" y="124" width="70" height="36" rx="4"/>
-  <text class="f-text" x="330" y="147" text-anchor="middle">⋮</text>
-  <text class="f-text" x="497" y="147" text-anchor="middle">⋮</text>
-  <rect class="f-accent" x="210" y="176" width="322" height="36" rx="4"/>
-  <text class="f-accent-text" x="330" y="199" text-anchor="middle">q</text>
-  <text class="f-accent-text" x="497" y="199" text-anchor="middle">MASK</text>
-  <text class="f-label" x="196" y="100" text-anchor="end">CONTEXT</text>
-  <text class="f-label" x="196" y="198" text-anchor="end">QUERY</text>
+<svg aria-hidden="true" focusable="false" viewBox="0 0 640 250">
+  <text class="f-label" x="285" y="24" text-anchor="middle">FEATURES</text>
+  <text class="f-label" x="452" y="24" text-anchor="middle">LABEL</text>
+  <rect class="f-line" x="165" y="40" width="240" height="36" rx="4"/>
+  <rect class="f-line" x="417" y="40" width="70" height="36" rx="4"/>
+  <text class="f-text" x="285" y="63" text-anchor="middle">a₁</text>
+  <text class="f-text" x="452" y="63" text-anchor="middle">b₁</text>
+  <rect class="f-line" x="165" y="82" width="240" height="36" rx="4"/>
+  <rect class="f-line" x="417" y="82" width="70" height="36" rx="4"/>
+  <text class="f-text" x="285" y="105" text-anchor="middle">a₂</text>
+  <text class="f-text" x="452" y="105" text-anchor="middle">b₂</text>
+  <rect class="f-line" x="165" y="124" width="240" height="36" rx="4"/>
+  <rect class="f-line" x="417" y="124" width="70" height="36" rx="4"/>
+  <text class="f-text" x="285" y="147" text-anchor="middle">⋮</text>
+  <text class="f-text" x="452" y="147" text-anchor="middle">⋮</text>
+  <rect class="f-accent" x="165" y="176" width="322" height="36" rx="4"/>
+  <text class="f-accent-text" x="285" y="199" text-anchor="middle">q</text>
+  <text class="f-accent-text" x="452" y="199" text-anchor="middle">MASK</text>
+  <text class="f-label" x="151" y="100" text-anchor="end">CONTEXT</text>
+  <text class="f-label" x="151" y="198" text-anchor="end">QUERY</text>
 </svg>
 <figcaption>Figure 1　A LinICQ episode is an ordinary numeric table: the leading rows are labelled context, the last one is the query.</figcaption>
 </figure>
@@ -198,7 +198,7 @@ $$
 An automaton membership instance $w$ has thus been turned into a purely numeric context/query table prediction instance.
 
 <figure class="note-figure">
-<svg aria-hidden="true" focusable="false" viewBox="0 0 640 170" role="img">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 640 170">
   <rect class="f-line" x="16" y="52" width="132" height="56" rx="6"/>
   <text class="f-text" x="82" y="76" text-anchor="middle">DFA D</text>
   <text class="f-muted" x="82" y="94" text-anchor="middle">word w</text>

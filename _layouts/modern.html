@@ -16,6 +16,7 @@ layout: null
 {% assign home_url = base | append: "/" %}
 {% assign cv_url = base | append: "/cv/" %}
 {% assign notes_url = base | append: "/notes/" %}
+{% assign reading_url = base | append: "/reading/" %}
 {% assign library_url = base | append: "/library/" %}
 {% assign sitemap_url = base | append: "/sitemap/" %}
 {% if lang == "zh" %}
@@ -125,6 +126,7 @@ layout: null
       <nav class="site-nav" id="site-nav" aria-label="{{ ui.header.nav_label | default: ui.nav.about }}">
         <a href="{{ home_url }}#projects">{{ ui.nav.research }}</a>
         <a href="{{ notes_url }}"{% if page.url == notes_url %} aria-current="page"{% elsif page.collection == 'notes' %} aria-current="true"{% endif %}>{{ ui.nav.notes }}</a>
+        <a href="{{ reading_url }}"{% if page.url == reading_url %} aria-current="page"{% endif %}>{{ ui.nav.reading }}</a>
         <a href="{{ library_url }}"{% if page.url == library_url %} aria-current="page"{% endif %}>{{ ui.nav.library }}</a>
         <a href="{{ cv_url }}"{% if page.url == cv_url %} aria-current="page"{% endif %}>{{ ui.nav.cv }}</a>
         <a href="{{ home_url }}#contact">{{ ui.nav.contact }}</a>

@@ -1,0 +1,56 @@
+# Recommended reading — single source of truth for both EN and ZH pages.
+#
+# Quick management via CLI (from workspace root):
+#   node tools/reading.mjs list
+#   node tools/reading.mjs add <url> --pin --note "..." --note-zh "..."
+#   node tools/reading.mjs replace <id|index> <new_url>
+#   node tools/reading.mjs pin <id|index> [--only] | unpin <id|index>
+#   node tools/reading.mjs move <id|index> <pos>
+#   node tools/reading.mjs hide <id|index> | show <id|index> | remove <id|index>
+#
+# Item fields:
+#   id        (required) Unique slug for anchors and CLI lookup
+#   title     (required) Title in English (or original language)
+#   title_zh  (optional) Chinese title override when viewing /zh/
+#   authors   (optional) Author(s)
+#   authors_zh(optional) Chinese author(s) override
+#   venue     (optional) Journal, conference, or arXiv identifier
+#   year      (optional) Publication year
+#   category  (required) One of: paper, essay, book, lecture
+#   url       (required) Direct link to the reading material
+#   pinned    (optional) true to pin at the top of the list and homepage
+#   hidden    (optional) true to archive without deleting
+#   added     (optional) YYYY-MM-DD date added
+#   topics    (optional) Topic slugs from _data/topics.yml
+#   note      (optional) Brief recommendation note (English)
+#   note_zh   (optional) Brief recommendation note (Chinese)
+
+home_limit: 3
+categories:
+  - id: paper
+    en: Paper
+    zh: 论文
+  - id: essay
+    en: Essay
+    zh: 文章
+  - id: book
+    en: Book
+    zh: 书籍
+  - id: lecture
+    en: Lecture
+    zh: 演讲
+items:
+  - id: jordan-2025-collectivist-ai
+    title: A Collectivist, Economic Perspective on AI
+    authors: Michael I. Jordan
+    venue: arXiv:2507.06268v2
+    year: 2025
+    category: paper
+    url: https://arxiv.org/html/2507.06268v2
+    pinned: true
+    added: "2026-12-12"
+    topics:
+      - machine-learning
+      - economics
+    note: Challenges the individualist, single-agent framing of AI and argues that intelligence is fundamentally social and cultural — calling for a new engineering discipline that blends computation, inference, and economics around decentralized incentives and equilibria.
+    note_zh: 跳出将 AI 视为孤立个体的传统视角，指出人类智能本质上具有社会与文化属性；主张将计算、统计推断与微观经济学深度融合，以激励机制与均衡为核心重构去中心化的 AI 系统工程。

@@ -1816,6 +1816,7 @@ html[lang="zh-CN"] .home-hero__description { font-size: clamp(1.15rem, 1.7vw, 1.
   .note-pager--single .note-pager__item--next { grid-column: 1; text-align: left; }
   .note-title { font-size: 2rem; }
   .library-grid { grid-template-columns: 1fr; }
+  .reading-card { padding: 1.1rem 1.15rem; }
 }
 
 /* Responsive --------------------------------------------------------------- */
@@ -2022,3 +2023,100 @@ html[lang="zh-CN"] .home-hero__description { font-size: clamp(1.15rem, 1.7vw, 1.
 
 /* Interactive controls appear when their handlers are available. */
 html:not(.has-site-js) :is(.theme-toggle, [data-copy-email], [data-print]) { display: none; }
+
+/* Recommended reading ------------------------------------------------------ */
+.reading-list {
+  display: grid;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+.reading-list--home {
+  padding-top: 0;
+}
+.reading-card {
+  padding: 1.35rem 1.55rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.reading-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.reading-card--pinned {
+  border-left: 3px solid var(--accent);
+}
+.reading-card--pinned:hover {
+  border-left-color: var(--accent);
+}
+.reading-card[hidden] {
+  display: none;
+}
+.reading-card__meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+}
+.reading-card__type {
+  color: var(--accent-ink);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.reading-card__venue {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.reading-card__title {
+  margin-top: 0.55rem;
+  font-size: clamp(1.18rem, 1.9vw, 1.38rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.reading-card__title a {
+  display: inline;
+  transition: color 0.2s ease;
+}
+.reading-card__title a:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.18em;
+}
+.reading-card__authors {
+  margin-top: 0.3rem;
+  color: var(--ink-muted);
+  font-size: 0.86rem;
+}
+.reading-card__note {
+  max-width: 68ch;
+  margin-top: 0.65rem;
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+.reading-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-top: 0.95rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+.reading-card__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+}
+.reading-card__cta {
+  margin-left: auto;
+  font-size: 0.83rem;
+}

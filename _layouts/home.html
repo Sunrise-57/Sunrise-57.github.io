@@ -10,6 +10,7 @@ layout: modern
 {% if page.lang == "zh" %}{% assign base = "/zh" %}{% endif %}
 {% assign cv_url = base | append: "/cv/" %}
 {% assign notes_url = base | append: "/notes/" %}
+{% assign reading_url = base | append: "/reading/" %}
 
 {% assign arrow = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' %}
 
@@ -134,6 +135,74 @@ layout: modern
         {% endfor %}
       </ul>
   </section>
+
+  {% assign reading_data = site.data.reading %}
+  {% assign reading_raw = reading_data.items %}
+  {% if reading_raw and reading_raw.size > 0 %}
+    {% assign reading_visible = reading_raw | where_exp: "item", "item.hidden != true" %}
+    {% assign reading_pinned = reading_visible | where: "pinned", true %}
+    {% assign reading_other = reading_visible | where_exp: "item", "item.pinned != true" %}
+    {% assign reading_ordered = reading_pinned | concat: reading_other %}
+  {% else %}
+    {% assign reading_ordered = "" | split: "" %}
+  {% endif %}
+  {% if reading_ordered.size > 0 %}
+  {% assign reading_limit = reading_data.home_limit | default: 3 %}
+  {% assign reading_categories = reading_data.categories %}
+  <section class="section" id="reading" tabindex="-1">
+      <div class="section-head">
+        <h2>{{ ui.home.reading_title }}</h2>
+        <a class="link-arrow" href="{{ reading_url }}">{{ ui.home.reading_all }} {{ arrow }}</a>
+      </div>
+
+      <div class="reading-list reading-list--home">
+        {% for item in reading_ordered limit: reading_limit %}
+        {% assign category = reading_categories | where: "id", item.category | first %}
+        {% assign cat_label = item.category %}
+        {% if category %}
+          {% assign cat_label = category.en %}
+          {% if page.lang == "zh" %}{% assign cat_label = category.zh | default: category.en %}{% endif %}
+        {% endif %}
+        {% assign item_title = item.title %}
+        {% assign item_authors = item.authors %}
+        {% assign item_note = item.note %}
+        {% if page.lang == "zh" %}
+          {% if item.title_zh %}{% assign item_title = item.title_zh %}{% endif %}
+          {% if item.authors_zh %}{% assign item_authors = item.authors_zh %}{% endif %}
+          {% if item.note_zh %}{% assign item_note = item.note_zh %}{% endif %}
+        {% endif %}
+        <article class="reading-card reading-card--compact{% if item.pinned %} reading-card--pinned{% endif %}">
+          <div class="reading-card__meta-top">
+            {% if item.pinned %}<span class="chip chip--accent">{{ ui.reading.pinned }}</span>{% endif %}
+            <span class="reading-card__type">{{ cat_label }}</span>
+            {% if item.venue or item.year %}
+            <span class="reading-card__venue">{{ item.venue }}{% if item.venue and item.year %} · {% endif %}{{ item.year }}</span>
+            {% endif %}
+          </div>
+          <h3 class="reading-card__title">
+            <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item_title }}</a>
+          </h3>
+          {% if item_authors %}<p class="reading-card__authors">{{ item_authors }}</p>{% endif %}
+          {% if item_note %}<p class="reading-card__note">{{ item_note }}</p>{% endif %}
+          <div class="reading-card__foot">
+            {% if item.topics.size > 0 %}
+            <ul class="reading-card__topics" aria-label="{{ ui.home.keywords_aria }}">
+              {% for slug in item.topics %}
+                {% assign topic = d.topics | where: "slug", slug | first %}
+                <li class="chip">{{ topic.label | default: slug }}</li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+            <a class="link-arrow reading-card__cta" href="{{ item.url }}" target="_blank" rel="noopener">
+              {{ ui.reading.read_link }}
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12M10.5 9.5v3H3.5V6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+  </section>
+  {% endif %}
 
   <div class="home-history">
   {% if d.cv.projects.size > 0 %}
