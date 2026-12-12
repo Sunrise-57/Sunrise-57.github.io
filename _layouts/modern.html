@@ -57,8 +57,7 @@ layout: null
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32x32.png' | relative_url }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/apple-touch-icon-180x180.png' | relative_url }}">
   <link rel="manifest" href="{{ '/images/manifest.json' | relative_url }}">
-  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#100f0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9f8f4" id="theme-color-meta">
 
   <link rel="preload" href="{{ '/assets/fonts/newsreader-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
@@ -70,9 +69,10 @@ layout: null
       var saved = null;
       try { saved = localStorage.getItem('theme'); } catch (e) {}
       var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      el.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if ('IntersectionObserver' in window && !reduce) el.classList.add('reveal-ready');
+      var theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      el.setAttribute('data-theme', theme);
+      var meta = document.getElementById('theme-color-meta');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#151915' : '#f9f8f4');
     })();
   </script>
 
@@ -81,11 +81,12 @@ layout: null
     {
       "@context": "https://schema.org",
       "@type": "Person",
-      "name": "{{ author_name }}",
-      "url": "{{ site.url }}",
-      "jobTitle": "{{ ui.cv.eyebrow }}",
-      "affiliation": { "@type": "Organization", "name": "{{ site.author.employer }}" },
-      "email": "mailto:{{ site.author.email }}",
+      "name": {{ author_name | jsonify }},
+      "url": {{ site.url | jsonify }},
+      "description": {{ page.description | default: site.description | jsonify }},
+      "jobTitle": {{ d.cv.basics.label | jsonify }},
+      "affiliation": { "@type": "Organization", "name": {{ d.cv.basics.affiliation | default: site.author.employer | jsonify }} },
+      "email": {{ site.author.email | prepend: "mailto:" | jsonify }},
       "sameAs": ["https://github.com/{{ site.author.github }}"]
     }
   </script>
@@ -99,23 +100,10 @@ layout: null
   {% endif %}
 </head>
 <body id="top">
-  <div class="ambient" aria-hidden="true">
-    <span class="ambient__grid ambient__grid--left"></span>
-    <span class="ambient__grid ambient__grid--right"></span>
-    <span class="ambient__ruler ambient__ruler--left"></span>
-    <span class="ambient__ruler ambient__ruler--right"></span>
-    <span class="ambient__glow" data-ambient-glow></span>
-    <span class="ambient__compass" data-ambient-compass>
-      <svg viewBox="0 0 240 240" fill="none">
-        <circle cx="120" cy="120" r="116" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 7"/>
-        <circle cx="120" cy="120" r="84" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
-        <path d="M120 2v16M120 222v16M2 120h16M222 120h16" stroke="currentColor" stroke-width="1"/>
-        <circle cx="120" cy="120" r="1.8" fill="currentColor"/>
-      </svg>
-    </span>
-  </div>
   <a class="skip-link" href="#main">{{ ui.skip }}</a>
+  {% if page.collection == "notes" %}
   <div class="progress" aria-hidden="true"><span class="progress__bar" id="progress-bar"></span></div>
+  {% endif %}
 
   <header class="site-header" id="site-header">
     <div class="wrap header__inner">
@@ -134,18 +122,17 @@ layout: null
         <span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i></span>
       </button>
 
-      <nav class="site-nav" id="site-nav" aria-label="{{ ui.nav.about }}">
-        <a href="{{ home_url }}#about">{{ ui.nav.about }}</a>
-        <a href="{{ home_url }}#research">{{ ui.nav.research }}</a>
-        <a href="{{ home_url }}#projects">{{ ui.nav.projects }}</a>
-        <a href="{{ notes_url }}"{% if page.url contains "/notes/" %} aria-current="page"{% endif %}>{{ ui.nav.notes }}</a>
+      <nav class="site-nav" id="site-nav" aria-label="{{ ui.header.nav_label | default: ui.nav.about }}">
+        <a href="{{ home_url }}#projects">{{ ui.nav.research }}</a>
+        <a href="{{ notes_url }}"{% if page.url == notes_url %} aria-current="page"{% elsif page.collection == 'notes' %} aria-current="true"{% endif %}>{{ ui.nav.notes }}</a>
+        <a href="{{ library_url }}"{% if page.url == library_url %} aria-current="page"{% endif %}>{{ ui.nav.library }}</a>
         <a href="{{ cv_url }}"{% if page.url == cv_url %} aria-current="page"{% endif %}>{{ ui.nav.cv }}</a>
         <a href="{{ home_url }}#contact">{{ ui.nav.contact }}</a>
       </nav>
 
       <a class="lang-switch" href="{{ alt_url }}" hreflang="{% if lang == 'zh' %}en{% else %}zh-CN{% endif %}" lang="{% if lang == 'zh' %}en{% else %}zh-CN{% endif %}" aria-label="{{ ui.switch_label }} — {{ ui.header.lang_switch }}">{{ ui.switch_label }}</a>
 
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="{{ ui.header.theme }}">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="{{ ui.header.theme }}" title="{{ ui.header.theme }}" aria-pressed="false">
         <svg class="theme-toggle__sun" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.5"/>
           <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -157,18 +144,13 @@ layout: null
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     {{ content }}
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer__inner">
       <p class="footer__copy">© {{ site.time | date: "%Y" }} {{ author_name }}</p>
-      <p class="footer__meta">
-        {{ ui.footer.built }} <a href="https://jekyllrb.com">Jekyll</a> {{ ui.footer.and }} <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>
-        <span class="footer__dot" aria-hidden="true">·</span>
-        <span class="footer__date">{{ ui.footer.updated }} {{ site.time | date: "%Y-%m-%d" }}</span>
-      </p>
       <div class="footer__links">
         <a class="footer__top" href="{{ sitemap_url }}">{{ ui.footer.sitemap }}</a>
         <a class="footer__top" href="#top">{{ ui.footer.back_to_top }} <span aria-hidden="true">↑</span></a>

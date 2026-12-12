@@ -60,7 +60,7 @@ layout: modern
 
   <footer class="note-foot">
     <div class="note-shell">
-      <div class="note-pager">
+      <div class="note-pager{% unless prev and next %} note-pager--single{% endunless %}">
         {% if prev %}
         <a class="note-pager__item" href="{{ prev.url | relative_url }}">
           <span class="note-pager__label">← {{ ui.notes.previous }}</span>
